@@ -1,9 +1,36 @@
 [project]
 name = "kitti2mcap"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convert KITTI raw drives to self-contained ROS2 MCAP files (no ROS install required)"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Aditya Srinivas Manohar", email = "adityasrinivasmanohar@gmail.com" },
+]
+keywords = [
+    "kitti",
+    "mcap",
+    "ros2",
+    "robotics",
+    "lidar",
+    "point-cloud",
+    "foxglove",
+    "autonomous-driving",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
 dependencies = [
     "mcap>=1.3.1",
     "mcap-ros2-support>=0.5.7",
@@ -12,6 +39,12 @@ dependencies = [
     "pillow>=12.2.0",
     "pykitti>=0.3.1",
 ]
+
+# Fill these in once the project is hosted (shown on the PyPI page):
+# [project.urls]
+# Homepage = "https://github.com/AdityaSrinivasManohar/kitti2mcap"
+# Repository = "https://github.com/AdityaSrinivasManohar/kitti2mcap"
+# Issues = "https://github.com/AdityaSrinivasManohar/kitti2mcap/issues"
 
 [project.scripts]
 kitti2mcap = "kitti2mcap.cli:main"
@@ -22,3 +55,12 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["kitti2mcap"]
+
+[tool.hatch.build.targets.sdist]
+# Keep the KITTI data, scratch files, etc. out of the published source dist.
+include = [
+    "kitti2mcap",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]

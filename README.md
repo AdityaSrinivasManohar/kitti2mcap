@@ -1,5 +1,9 @@
 # kitti2mcap
 
+[![PyPI](https://img.shields.io/pypi/v/kitti2mcap.svg)](https://pypi.org/project/kitti2mcap/)
+[![Python](https://img.shields.io/pypi/pyversions/kitti2mcap.svg)](https://pypi.org/project/kitti2mcap/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Convert a [KITTI raw](https://www.cvlibs.net/datasets/kitti/raw_data.php) drive
 into a single, self-contained ROS2 **MCAP** file — **no ROS installation
 required**.
@@ -14,24 +18,45 @@ pipelines — without a sourced ROS workspace.
 
 ## Install
 
+Available on [PyPI](https://pypi.org/project/kitti2mcap/):
+
+```bash
+# as a standalone CLI tool (recommended)
+uv tool install kitti2mcap     # or: pipx install kitti2mcap
+
+# or into the current environment
+pip install kitti2mcap
+```
+
+You can also run it without installing:
+
+```bash
+uvx kitti2mcap --help
+```
+
+### From source
+
 Uses [uv](https://docs.astral.sh/uv/):
 
 ```bash
+git clone https://github.com/AdityaSrinivasManohar/kitti2mcap
+cd kitti2mcap
 uv sync
 ```
 
-This creates a virtual environment and installs the pinned dependencies from
-[`pyproject.toml`](pyproject.toml): `pykitti`, `mcap`, `mcap-ros2-support`,
-`numpy`, `Pillow`, and `opencv-python-headless` (pulled in by pykitti's package
-import).
+This installs the pinned dependencies from [`pyproject.toml`](pyproject.toml):
+`pykitti`, `mcap`, `mcap-ros2-support`, `numpy`, `Pillow`, and
+`opencv-python-headless` (pulled in by pykitti's package import).
 
 ---
 
 ## Usage
 
 ```bash
-uv run kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output out.mcap
+kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output out.mcap
 ```
+
+(From a source checkout, prefix with `uv run`, e.g. `uv run kitti2mcap ...`.)
 
 | Flag | Description |
 |---|---|
@@ -48,13 +73,13 @@ uv run kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output out
 
 ```bash
 # First 5 frames only, quick smoke test
-uv run kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output test.mcap --frames 5
+kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output test.mcap --frames 5
 
 # Both grayscale + color left cameras, no IMU
-uv run kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output out.mcap --cameras 0,2 --no-imu
+kitti2mcap --date 2011_09_26 --drive 0001 --kitti-dir ./data --output out.mcap --cameras 0,2 --no-imu
 ```
 
-You can also run it as a module: `uv run python -m kitti2mcap ...`.
+You can also run it as a module: `python -m kitti2mcap ...`.
 
 ### Camera indices
 
