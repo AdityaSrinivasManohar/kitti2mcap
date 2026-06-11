@@ -6,7 +6,7 @@ required**.
 
 The output carries all the standard sensor topics (camera, LiDAR, IMU, TF) and
 embeds every ROS2 message schema inline, so it opens directly in any MCAP-based
-tool — [Foxglove](https://foxglove.dev/), the [`mcap`
+tool — [Foxglove](https://foxglove.dev/), the [mcap
 CLI](https://github.com/foxglove/mcap), and most calibration/visualization
 pipelines — without a sourced ROS workspace.
 
